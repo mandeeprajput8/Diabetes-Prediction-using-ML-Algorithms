@@ -1,4 +1,4 @@
-## Diabetes Prediction (Advanced)
+## Diabetes Prediction Using ML Algorithms
 
 An end-to-end Flask web app for predicting diabetes status (Non Diabetic, Prediabetic, Diabetic) from basic clinical metrics. The project includes a trained Decision Tree model, input validation, and a clean UI with pages for landing, testing, info, and results.
 
