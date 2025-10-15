@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html >
+<!--From https://codepen.io/frytyler/pen/EGdtg-->
+<head>
+  <meta charset="UTF-8">
+  <title>Diabetes Predictor</title>
+  <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+@import url(https://fonts.googleapis.com/css?family=Open+Sans);
+.btn { display: inline-block; *display: inline; *zoom: 1; padding: 4px 10px 4px; margin-bottom: 0; font-size: 13px; line-height: 18px; color: #333333; text-align: center;text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75); vertical-align: middle; background-color: #f5f5f5; background-image: -moz-linear-gradient(top, #ffffff, #e6e6e6); background-image: -ms-linear-gradient(top, #ffffff, #e6e6e6); background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#ffffff), to(#e6e6e6)); background-image: -webkit-linear-gradient(top, #ffffff, #e6e6e6); background-image: -o-linear-gradient(top, #ffffff, #e6e6e6); background-image: linear-gradient(top, #ffffff, #e6e6e6); background-repeat: repeat-x; filter: progid:dximagetransform.microsoft.gradient(startColorstr=#ffffff, endColorstr=#e6e6e6, GradientType=0); border-color: #e6e6e6 #e6e6e6 #e6e6e6; border-color: rgba(0, 0, 0, 0.1) rgba(0, 0, 0, 0.1) rgba(0, 0, 0, 0.25); border: 1px solid #e6e6e6; -webkit-border-radius: 4px; -moz-border-radius: 4px; border-radius: 4px; -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05); -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05); cursor: pointer; *margin-left: .3em; }
+.btn:hover, .btn:active, .btn.active, .btn.disabled, .btn[disabled] { background-color: #e6e6e6; }
+.btn-large { padding: 9px 14px; font-size: 15px; line-height: normal; -webkit-border-radius: 5px; -moz-border-radius: 5px; border-radius: 5px; }
+.btn:hover { color: #333333; text-decoration: none; background-color: #e6e6e6; background-position: 0 -15px; -webkit-transition: background-position 0.1s linear; -moz-transition: background-position 0.1s linear; -ms-transition: background-position 0.1s linear; -o-transition: background-position 0.1s linear; transition: background-position 0.1s linear; }
+.btn-primary, .btn-primary:hover { text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25); color: #ffffff; }     
+.btn-primary.active { color: rgba(255, 255, 255, 0.75); }
+.btn-primary { background-color: #4a77d4; background-image: -moz-linear-gradient(top, #6eb6de, #4a77d4); background-image: -ms-linear-gradient(top, #6eb6de, #4a77d4); background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#6eb6de), to(#4a77d4)); background-image: -webkit-linear-gradient(top, #6eb6de, #4a77d4); background-image: -o-linear-gradient(top, #6eb6de, #4a77d4); background-image: linear-gradient(top, #6eb6de, #4a77d4); background-repeat: repeat-x; filter: progid:dximagetransform.microsoft.gradient(startColorstr=#6eb6de, endColorstr=#4a77d4, GradientType=0);  border: 1px solid #3762bc; text-shadow: 1px 1px 1px rgba(0,0,0,0.4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.5); }
+.btn-primary:hover, .btn-primary:active, .btn-primary.active, .btn-primary.disabled, .btn-primary[disabled] { filter: none; background-color: #4a77d4; }
+.btn-block { width: 100%; display:block; }
+
+* { -webkit-box-sizing:border-box; -moz-box-sizing:border-box; -ms-box-sizing:border-box; -o-box-sizing:border-box; box-sizing:border-box; }
+
+html { width: 100%; height:100%; overflow:auto; }
+
+body { 
+	width: 100%;
+	height:100%;
+	font-family: 'Open Sans', sans-serif;
+	background: #092756;
+	color: #fff;
+	font-size: 18px;
+	text-align:center;
+	letter-spacing:1.2px;
+	background: -ms-radial-gradient(0% 100%, ellipse cover, rgba(104,128,138,.4) 10%,rgba(138,114,76,0) 40%), -ms-linear-gradient(top,  rgba(57,173,219,.25) 0%,rgba(42,60,87,.4) 100%), -ms-linear-gradient(-45deg,  #670d10 0%,#092756 100%);
+	
+}
+.login { 
+	position: static;
+	top: auto;
+	left: auto;
+	margin: 40px auto;
+	width:400px;
+	height:auto;
+}
+
+
+input { 
+	width: 100%; 
+	margin-bottom: 6px; 
+	background: rgba(0,0,0,0.3);
+	border: none;
+	outline: none;
+	padding: 10px;
+	font-size: 13px;
+	color: #fff;
+	text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+	border: 1px solid rgba(0,0,0,0.3);
+	border-radius: 4px;
+	box-shadow: inset 0 -5px 45px rgba(100,100,100,0.2), 0 1px 1px rgba(255,255,255,0.2);
+	-webkit-transition: box-shadow .5s ease;
+	-moz-transition: box-shadow .5s ease;
+	-o-transition: box-shadow .5s ease;
+	-ms-transition: box-shadow .5s ease;
+	transition: box-shadow .5s ease;
+}
+input:focus { box-shadow: inset 0 -5px 45px rgba(100,100,100,0.4), 0 1px 1px rgba(255,255,255,0.2); }
+
+
+</style>
+<style>
+.error-message { color: #ffb3b3; font-size: 12px; text-align: left; min-height: 12px; margin-top: 2px; margin-bottom: 6px; }
+.input-error { border-color: #ff6b6b !important; box-shadow: inset 0 -5px 45px rgba(255,50,50,0.15), 0 1px 1px rgba(255,50,50,0.25) !important; }
+</style>
+
+
+  
+</head>
+
+
+
+
+
+<body>
+ <div class="login">
+	<h1>Diabetes Predictor</h1>
+	
+
+     
+    <form id="predict-form" action="{{ url_for('predict')}}" method="post" novalidate>
+                <div>
+                <input class="form-input" type="text" name="pregnancies" placeholder="Pregnancies (0–20) eg. 0" value="{{ (values.pregnancies if values and 'pregnancies' in values else '') }}">
+                <div class="error-message">{{ (errors.pregnancies if errors and 'pregnancies' in errors else '') }}</div>
+                </div>
+                <div>
+                <input class="form-input" type="text" name="glucose" placeholder="Glucose (mg/dL, 30–500) eg. 80" value="{{ (values.glucose if values and 'glucose' in values else '') }}">
+                <div class="error-message">{{ (errors.glucose if errors and 'glucose' in errors else '') }}</div>
+                </div>
+                <div>
+                <input class="form-input" type="text" name="bloodpressure" placeholder="Blood Pressure (mmHg, 0–200) eg. 80" value="{{ (values.bloodpressure if values and 'bloodpressure' in values else '') }}">
+                <div class="error-message">{{ (errors.bloodpressure if errors and 'bloodpressure' in errors else '') }}</div>
+                </div>
+                <div>
+                <input class="form-input" type="text" name="skinthickness" placeholder="Skin Thickness (mm, 0–99) eg. 20" value="{{ (values.skinthickness if values and 'skinthickness' in values else '') }}">
+                <div class="error-message">{{ (errors.skinthickness if errors and 'skinthickness' in errors else '') }}</div>
+                </div>
+                <div>
+                <input class="form-input" type="text" name="insulin" placeholder="Insulin (IU/mL, 0–900) eg. 80" value="{{ (values.insulin if values and 'insulin' in values else '') }}">
+                <div class="error-message">{{ (errors.insulin if errors and 'insulin' in errors else '') }}</div>
+                </div>
+                <div>
+                <input class="form-input" type="text" name="bmi" placeholder="BMI (kg/m², 15–45) eg. 23" value="{{ (values.bmi if values and 'bmi' in values else '') }}">
+                <div class="error-message">{{ (errors.bmi if errors and 'bmi' in errors else '') }}</div>
+                </div>
+                <div>
+                <input class="form-input" type="text" name="dpf" placeholder="DPF (0–3) eg. 1" value="{{ (values.dpf if values and 'dpf' in values else '') }}">
+                <div class="error-message">{{ (errors.dpf if errors and 'dpf' in errors else '') }}</div>
+                </div>
+                <div>
+                <input class="form-input" type="text" name="age" placeholder="Age (years, 0–120) eg. 34" value="{{ (values.age if values and 'age' in values else '') }}">
+                <div class="error-message">{{ (errors.age if errors and 'age' in errors else '') }}</div>
+                </div>
+        <button type="submit" class="btn btn-primary btn-block btn-large">Predict</button>
+    </form>
+	<br>
+   <br>
+   {{ prediction_text }}
+
+
+ </div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var form = document.getElementById('predict-form');
+    var inputs = form.querySelectorAll('input.form-input');
+
+    function showError(input, message) {
+        input.classList.add('input-error');
+        var msg = input.parentElement.querySelector('.error-message');
+        if (msg) { msg.textContent = message; }
+    }
+
+    function clearError(input) {
+        input.classList.remove('input-error');
+        var msg = input.parentElement.querySelector('.error-message');
+        if (msg) { msg.textContent = ''; }
+    }
+
+    var ranges = {
+        pregnancies: { min: 0, max: 20 },
+        glucose: { min: 30, max: 500 },
+        bloodpressure: { min: 0, max: 200 },
+        skinthickness: { min: 0, max: 99 },
+        insulin: { min: 0, max: 900 },
+        bmi: { min: 15, max: 45 },
+        dpf: { min: 0, max: 3 },
+        age: { min: 0, max: 120 }
+    };
+
+    function validateRange(input, value) {
+        var cfg = ranges[input.name];
+        if (!cfg) return true;
+        var num = Number(value);
+        if (isNaN(num)) return false;
+        return num >= cfg.min && num <= cfg.max;
+    }
+
+    inputs.forEach(function(input) {
+        input.addEventListener('input', function() { clearError(input); });
+        input.addEventListener('blur', function() {
+            var value = input.value.trim();
+            if (value === '') { showError(input, 'This field is required'); return; }
+            if (!/^-?\d+(\.\d+)?$/.test(value)) { showError(input, 'Please enter a number'); return; }
+            if (!validateRange(input, value)) {
+                var r = ranges[input.name];
+                showError(input, 'Enter a number between ' + r.min + ' and ' + r.max);
+            }
+        });
+    });
+
+    form.addEventListener('submit', function(e) {
+        var hasErrors = false;
+        inputs.forEach(function(input) {
+            clearError(input);
+            var value = input.value.trim();
+            if (value === '') { showError(input, 'This field is required'); hasErrors = true; return; }
+            if (!/^-?\d+(\.\d+)?$/.test(value)) { showError(input, 'Please enter a number'); hasErrors = true; return; }
+            if (!validateRange(input, value)) {
+                var r = ranges[input.name];
+                showError(input, 'Enter a number between ' + r.min + ' and ' + r.max);
+                hasErrors = true;
+            }
+        });
+        if (hasErrors) { e.preventDefault(); }
+    });
+});
+</script>
+</body>
+</html>
+
+
+
+
+    
+</html>
